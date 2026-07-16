@@ -1,59 +1,90 @@
-# VidFast — Watch Redirect
+# Free Movie Service Extention for your Browser.
 
-Skips the Google → IMDb → copy ID → paste into vidfast routine. Type
-`watch <title>` in the address bar, or click **▶ Watch** on an IMDb page.
+Instantly watch movies and TV shows from your browser.
 
-## Install (unpacked)
+Search directly from Chrome's address bar or launch from IMDb with a single click—no searching across multiple sites.
 
-1. Grab a free OMDb key: http://www.omdbapi.com/apikey.aspx (check your email to activate it)
-2. Open `chrome://extensions`, turn on **Developer mode**
-3. **Load unpacked** → select this `watch-redirect/` folder
-4. Click the extension icon, paste your OMDb key, **Save**
+## Features
+
+- 🎬 Search movies and TV shows directly from Browser's address bar
+- ⚡ Instant playback with a single command
+- 🎯 Smart search with support for ambiguous titles
+- 📺 TV shows support season and episode selection
+- 🎥 One-click **▶ Watch** button on every IMDb title page
+- 🔍 Fuzzy search handles minor spelling mistakes
+- 🚀 Same-tab launch for a seamless experience
+
+## Installation
+
+1. Get a free OMDb API key: http://www.omdbapi.com/apikey.aspx
+2. Open `chrome://extensions`
+3. Enable **Developer Mode**
+4. Click **Load unpacked**
+5. Select the project folder
+6. Open the extension popup and save your OMDb API key
 
 ## Usage
 
-Address bar: type `watch ` (with the space) to enter search mode, then a title:
+### Search from the Address Bar
 
-- `watch interstellar`
-- `watch breaking bad 3`
-- `watch breaking bad 3 5`
-
-Enter picks the top result, or arrow down through the suggestion list if the
-title's ambiguous (e.g. `watch office`). If you hit Enter before suggestions
-load and there's no clear single match, a picker tab opens instead.
-
-On IMDb, just click **▶ Watch** next to the title — same-tab redirect,
-TV shows default to Season 1 Episode 1.
-
-## How it works
-
-OMDb's search endpoint hands back the IMDb ID directly for every result, so
-there's no second lookup step to resolve an ID like some other APIs need.
-
-- Movie → `https://vidfast.pro/movie/{imdbId}`
-- TV → `https://vidfast.pro/tv/{imdbId}/{season}/{episode}`
-
-The IMDb button doesn't call the API at all — the ID's already in the page
-URL, and movie vs. series comes from IMDb's own JSON-LD data on the page.
-
-## Files
+Type `watch` followed by a title.
 
 ```
-watch-redirect/
+watch interstellar
+watch breaking bad
+watch breaking bad 3
+watch breaking bad 3 5
+```
+
+If multiple titles match, a picker lets you choose the correct one before launching.
+
+### Launch from IMDb
+
+Open any movie or TV show on IMDb and click the **▶ Watch** button beside the title.
+
+Movies launch immediately.
+
+TV shows default to **Season 1 Episode 1**.
+
+## How It Works
+
+MoviePilot searches OMDb to identify the correct title and retrieve its IMDb ID.
+
+- Movies launch directly.
+- TV shows automatically generate the appropriate season and episode URL.
+- IMDb pages require no API lookup—the IMDb ID is extracted directly from the page.
+
+## Project Structure
+
+```
+movie-pilot/
 ├── manifest.json
-├── background.js       # omnibox search + redirect
-├── imdb-content.js      # injects the ▶ Watch button
+├── background.js          # Omnibox search & navigation
+├── imdb-content.js        # IMDb integration
 ├── imdb-content.css
 ├── popup/
-│   ├── popup.html/js    # OMDb key settings
-│   └── picker.html/js   # fallback picker for ambiguous matches
+│   ├── popup.html
+│   ├── popup.js
+│   ├── picker.html
+│   └── picker.js
 └── utils/
     ├── omdb.js
-    ├── parser.js         # splits "title season episode"
-    └── redirect.js        # builds the vidfast.pro url
+    ├── parser.js
+    └── redirect.js
 ```
 
-## Permissions
+## Tech Stack
 
-`tabs` / `activeTab` (open the vidfast URL), `storage` (save your OMDb key),
-host access to `imdb.com`, `omdbapi.com`, `vidfast.pro`.
+- Chrome Extension (Manifest V3)
+- JavaScript
+- Chrome Omnibox API
+- Chrome Tabs API
+- OMDb API
+
+## Roadmap
+
+- Search history
+- Keyboard shortcuts
+- Personalized recommendations
+- Watchlist synchronization
+- Multiple playback providers
