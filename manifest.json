@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "VidFast — Watch Redirect",
+  "version": "1.0.0",
+  "description": "Instantly open movies and TV shows on vidfast.pro from the address bar or IMDb.",
+  "omnibox": { "keyword": "watch" },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["tabs", "activeTab", "storage"],
+  "host_permissions": [
+    "https://www.imdb.com/*",
+    "https://www.omdbapi.com/*",
+    "https://vidfast.pro/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.imdb.com/title/*"],
+      "js": ["imdb-content.js"],
+      "css": ["imdb-content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "VidFast Settings"
+  }
+}
